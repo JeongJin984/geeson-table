@@ -96,3 +96,18 @@ CREATE TABLE inventory_adjustments (
     adjusted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (inventory_id) REFERENCES inventory(inventory_id)
 );
+
+create table products
+(
+    product_id  bigint auto_increment
+        primary key,
+    name        varchar(255)                        not null,
+    description text                                null,
+    sku         varchar(50)                         not null,
+    category_id bigint                              null,
+    price       decimal(10, 2)                      null,
+    created_at  timestamp default CURRENT_TIMESTAMP null,
+    updated_at  timestamp default CURRENT_TIMESTAMP null on update CURRENT_TIMESTAMP,
+    constraint sku
+        unique (sku)
+)
